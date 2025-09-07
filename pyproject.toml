@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vizlib"
+version = "0.1.0"
+description = "Slice-first, linked-views explorer for DL runs (local-first logging + queries)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Your Name"}]
+dependencies = [
+  "pyarrow>=15",
+  "polars>=1.5",
+  "numpy"
+]
+# Expose typing info
+[tool.setuptools.package-data]
+"vizlib" = ["py.typed"]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.115", "uvicorn>=0.30"]
+umap = ["umap-learn>=0.5"]
+faiss = ["faiss-cpu>=1.8.0"]
+
+[project.scripts]
+vizlib = "vizlib.__main__:main"      # optional CLI entrypoint
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
